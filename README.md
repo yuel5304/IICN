@@ -2,7 +2,7 @@
 
 Research-oriented experiment code for **Imputation-Incorporated Classification Networks (IICN)** on images with missing features. One CLI, reusable training loop, dataset registry, model registry, seed-controlled splits, and standardized metrics/checkpoints.
 
-> **Scope:** This release supports FashionMNIST, and CIFAR-10 as image datasets. 
+> **Scope:** This release supports FashionMNIST as image datasets. 
 
 ## Structure
 
@@ -10,10 +10,10 @@ Research-oriented experiment code for **Imputation-Incorporated Classification N
 train.py                    # Single CLI for all experiments
 iicn/datasets/__init__.py   # Dataset registry, MCAR masks, train/val/test split
 iicn/models/__init__.py     # Model registry; LeNet / CNN / Conv generator
-iicn/models/      # FashionMNIST models
-iicn/trainer.py            # Shared IICN optimization and evaluation
-examples/                  # Single experiment + multi-seed sweep
-tests/                     # Interface-level checks
+iicn/models/                # FashionMNIST models
+iicn/trainer.py             # Shared IICN optimization and evaluation
+examples/                   # Single experiment + multi-seed sweep
+tests/                      # Interface-level checks
 ```
 k
 ## Installk
@@ -33,12 +33,6 @@ python train.py --dataset fashionmnist --generator unet --discriminator lenet \
   --period 20 --L1 10 --epochs 100 --multiple 10 --seed 123 --name baseline
 ```
 
-To use CIFAR-10, select an RGB-compatible discriminator:
-
-```bash
-python train.py --dataset cifar10 --generator conv --discriminator cnn --epochs 100
-```
-
 Multi-run grid:
 
 ```bash
@@ -54,7 +48,7 @@ bash examples/sweep.sh
 | Evaluation | `--eval-p-obs`, `--eval-p-miss`, `--multiple` | Fixed validation/test masks, MC draws |
 | Architecture | `--generator`, `--discriminator` | Registerable model selection |
 | Optimization | `--glr`, `--dlr`, `--period`, `--L1`, `--beta` | Learning rates and alternating schedule |
-| Losses | `--feature-weight`, `--consistency-weight`, `--recon-weight` | Optional generator regularizers |
+| Losses | `--recon-weight` | Optional generator regularizers |
 | Reproduction | `--seed`, `--val-fraction`, `--name` | Seed, holdout split, run ID |
 
 ## Output
