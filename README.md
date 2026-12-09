@@ -57,12 +57,3 @@ Each run writes `runs/<dataset>/<name>/seed_<seed>/` with `config.json`, `metric
 
 Metrics include both `acc_full` / `nll_full` on paired original complete inputs and `acc_inc` / `nll_inc` on incomplete inputs. Full and incomplete probabilities are normalized over the real classes (excluding the fake class).
 
-## Extension interfaces
-
-- Dataset: register a torchvision-style dataset in `iicn/datasets/__init__.py` and set `DataSpec(channels, size, num_classes)`; a loader emits `(masked_x, mask, label, full_x)`.
-- Model: register a generator accepting concatenated `(noisy_x, mask)` with output shaped like `x`, and a discriminator returning `C+1` logits and supporting `return_feat=True`.
-- Method: the optimizer and evaluation live only in `iicn/trainer.py`; implementations of further learning methods can be added without duplicating dataset handling.
-
-## Important reproducibility notes
-
-The original script contains extra research branches and several ad-hoc details. The new trainer implements the main alternating real/fake vs semantic discriminator optimization, generator adversarial training, and optional losses, but **is not numerically or behaviorally identical to the legacy script**. In particular, the historic code's snapshot logic and auxiliary losses have been normalized, and the new mask generation uses fixed seeded masks with randomized complete-example assignment. Re-run all reported experiments before claiming reproduction. The original script remains available as `legacy_train_fashionmnist.py`.
